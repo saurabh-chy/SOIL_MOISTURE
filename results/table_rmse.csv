@@ -1,0 +1,8 @@
+method,random_point,random_block,replay
+LSTM,0.0133,0.0476,0.0542
+boosted trees,0.0102,0.0507,0.0542
+kriging,0.0498,0.0497,0.0564
+IDW anomaly,0.0503,0.05,0.0567
+climatology,0.0567,0.0552,0.0618
+persistence,0.0103,0.0759,0.07
+IDW,0.0765,0.0756,0.0896

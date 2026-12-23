@@ -1,0 +1,8 @@
+method,random_point,random_block,replay
+LSTM,3,1,1
+boosted trees,1,4,2
+kriging,4,2,3
+IDW anomaly,5,3,4
+climatology,6,5,5
+persistence,2,7,6
+IDW,7,6,7
