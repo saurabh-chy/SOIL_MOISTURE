@@ -15,49 +15,27 @@ Networks:
   2001-2021 (analysed 2006-2010, when the network was complete). Data via ISMN.
 - Planned: TERENO Rollesbroich (Germany).
 
-## Current results
+## Results (Cook Farm 2011-2015 and OZNET 2006-2010; 16 target/donor year pairs each)
 
-### Cook Farm (16 target/donor year pairs, 2011-2015)
-
-Mean RMSE (m3/m3) of reconstructed daily water content:
-
-| Method | Random point | Random block | Replayed real outages | Replay vs random point |
-| --- | --- | --- | --- | --- |
-| LSTM (ST-GapFill style) | 0.0133 | 0.0476 | 0.0542 | +315% |
-| Boosted trees | 0.0102 | 0.0507 | 0.0542 | +439% |
-| Residual kriging | 0.0498 | 0.0497 | 0.0564 | +13% |
-| IDW anomaly | 0.0503 | 0.0500 | 0.0567 | +13% |
-| Climatology | 0.0567 | 0.0552 | 0.0618 | +9% |
-| Persistence | 0.0103 | 0.0759 | 0.0700 | +596% |
-| IDW (raw values) | 0.0765 | 0.0756 | 0.0896 | +17% |
-
-### OZNET (16 target/donor year pairs, 2006-2010)
-
-| Method | Random point | Random block | Replayed real outages | Replay vs random point |
-| --- | --- | --- | --- | --- |
-| Boosted trees | 0.0140 | 0.0432 | 0.0491 | +252% |
-| Residual kriging | 0.0422 | 0.0427 | 0.0498 | +17% |
-| IDW anomaly | 0.0434 | 0.0438 | 0.0507 | +16% |
-| LSTM (ST-GapFill style) | 0.0205 | 0.0468 | 0.0524 | +156% |
-| Persistence | 0.0158 | 0.0570 | 0.0585 | +272% |
-| Climatology | 0.0573 | 0.0576 | 0.0636 | +11% |
-| IDW (raw values) | 0.0682 | 0.0697 | 0.0720 | +5% |
-
-### Both networks
+![Figure 2](figures/fig2_rmse_by_mask.png)
 
 | Finding | Cook Farm | OZNET |
 | --- | --- | --- |
-| Readings missing (analysis period) | 34.5% | 22.7% |
+| Readings missing | 34.5% | 22.7% |
 | Missing days in outages > 30 days | 91% | 80% |
-| All depths missing together, given any (vs if independent) | 60% (0.5%) | 49% (0.4%) |
-| Kendall's tau, random vs replay rankings | 0.41 | 0.43 |
+| All depths missing together, given any (if independent) | 60% (0.5%) | 49% (0.4%) |
+| Best model (GRIN-style): RMSE random point -> replayed outages | 0.008 -> 0.052 (7.1x) | 0.009 -> 0.045 (5.1x) |
+| Kendall's tau, random-point vs replayed rankings | 0.47 | 0.55 |
 | 95% interval coverage under real outages, tuned on random gaps | 39% | 53% |
 | ... tuned on realistic (replayed) gaps | 92% | 93% |
-| Wrong dry-day calls, random gaps -> real outages | 0.5% -> 7.9% | 1.3% -> 10.3% |
-| Truly dry days missed, random gaps -> real outages | 0.9% -> 19.8% | 3.9% -> 48.9% |
+| Truly dry days missed, random gaps -> real outages | 1% -> 20% | 4% -> 49% |
 | Error change from training on replayed gaps | -3% (n.s.) | -6% |
+| Top 20% of stations' share of extra error when one is lost | 55% | 58% |
 
-Tables: `results/` (Cook Farm) and `results/oznet/`.
+Full tables: [`results/tables.md`](results/tables.md). Figures 1-6: [`figures/`](figures/).
+Methods: climatology, persistence, IDW, IDW anomaly, residual kriging, boosted trees, an
+ST-GapFill-style LSTM and a GRIN-style graph recurrent network (TensorFlow re-implementation
+of the GRIN design, not the authors' code).
 
 ## Repository layout
 
@@ -70,11 +48,19 @@ src/failmask/        the package
   lstm.py            correlation-selected neighbours + bidirectional LSTM
   ismn_net.py        load an ISMN network download (e.g. OZNET) into the same cube
   enhance.py         training on realistic gaps, interval coverage, storage decisions
+  grin.py            GRIN-style graph recurrent imputation (TensorFlow re-implementation)
+  failmodel.py       two-level Markov failure simulator for model-based masks
   experiment.py      run every method under every mask for one target year
 scripts/
   failure_census.py             failure census and logistic failure model (any network)
   run_mask_experiment.py        main experiment (one CSV per target year)
   run_enhancements.py           coverage, decisions, training on realistic gaps
+  run_extended.py               model-based masks + per-station errors
+  robust_stats.py               station / year-pair / two-way bootstraps
+  gee_failure.py                failure model with cluster-robust (GEE) inference
+  node_influence.py             extra error when each station is lost (E5)
+  make_figures.py, make_tables.py  Figures 1-6 and Tables 1-3
+figures/             publication figures (PNG 300 dpi + PDF)
   summarize_mask_experiment.py  tables for the paper
 pilot/               the original pilot scripts (failure census, logistic model,
                      decision and interval-coverage analysis); being migrated into src/
@@ -101,6 +87,12 @@ python scripts/run_mask_experiment.py --network oznet --raw data/raw/oznet \
     --pool 2006 2007 2008 2009 2010 --targets 2007 2008 2009 2010 --out results/oznet
 python scripts/summarize_mask_experiment.py results/oznet
 python scripts/run_enhancements.py --network oznet --out results/oznet
+
+# GRIN-style model (about 3 minutes per target year on a CPU), extended analyses, outputs
+python scripts/run_mask_experiment.py --targets 2012 2013 2014 2015 --methods GRIN-style --tag _grin
+python scripts/run_extended.py --network caf && python scripts/robust_stats.py caf
+python scripts/gee_failure.py caf && python scripts/node_influence.py --network caf
+python scripts/make_figures.py && python scripts/make_tables.py
 ```
 
 Run a subset of methods with `--methods climatology persistence IDW "IDW anomaly" kriging "boosted trees" LSTM`.

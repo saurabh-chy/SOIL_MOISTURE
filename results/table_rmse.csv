@@ -1,4 +1,5 @@
 method,random_point,random_block,replay
+GRIN-style,0.0077,0.044,0.052
 LSTM,0.0133,0.0476,0.0542
 boosted trees,0.0102,0.0507,0.0542
 kriging,0.0498,0.0497,0.0564

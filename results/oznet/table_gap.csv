@@ -1,4 +1,5 @@
 method,gap_vs_point,ci_lo,ci_hi,worse_pairs,gap_vs_block,ratio
+GRIN-style,4.123,3.755,4.496,1.0,0.148,5.123
 boosted trees,2.523,2.299,2.731,1.0,0.14,3.523
 kriging,0.171,0.115,0.23,1.0,0.161,1.171
 IDW anomaly,0.16,0.108,0.217,1.0,0.153,1.16

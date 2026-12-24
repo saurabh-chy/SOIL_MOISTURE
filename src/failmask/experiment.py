@@ -11,7 +11,7 @@ from . import masks as MK
 from .features import climatology, design_matrix, features, idw_weights
 from .kriging import ResidualKriging, fit_variograms
 
-ALL_METHODS = ["climatology", "persistence", "IDW", "IDW anomaly", "kriging", "boosted trees", "LSTM"]
+ALL_METHODS = ["climatology", "persistence", "IDW", "IDW anomaly", "kriging", "boosted trees", "LSTM", "GRIN-style"]
 POOL = [2011, 2012, 2013, 2014, 2015]
 
 
@@ -49,7 +49,8 @@ def make_masks(cube, target, donor, seeds=(0, 1, 2)):
     return td, truth, out, k
 
 
-def run_target(cube, target, methods=ALL_METHODS, pool=POOL, clim_years=None, lstm_kwargs=None, log=print):
+def run_target(cube, target, methods=ALL_METHODS, pool=POOL, clim_years=None, lstm_kwargs=None, grin_kwargs=None,
+               log=print, by_station=False, extra_masks=None):
     t0 = time.time()
     train_years = [y for y in pool if y != target]
     clim_years = clim_years or sorted(set(cube.year.tolist()))
@@ -64,10 +65,16 @@ def run_target(cube, target, methods=ALL_METHODS, pool=POOL, clim_years=None, ls
         nb = select_neighbours(cube, train_days, C)
         lstm = LSTMGapFill(cube, C, nb).fit(train_years, lambda truth, y, rng: MK.random_rate(truth, 0.25, rng),
                                             **(lstm_kwargs or {}))
+    grin = None
+    if "GRIN-style" in methods:
+        from .grin import GRINImputer
+        grin = GRINImputer(cube, C).fit(train_years, **({"epochs": 20} | (grin_kwargs or {})))
     log(f"[{target}] models ready in {time.time() - t0:.0f}s")
     rows = []
     for donor in [y for y in pool if y != target]:
         td, truth, M, k = make_masks(cube, target, donor)
+        if extra_masks is not None:
+            M.update(extra_masks(cube, target, donor, td, truth, k))
         for name, m in M.items():
             avail = np.zeros(cube.OBS.shape, bool)
             avail[:, :, td] = truth & ~m
@@ -88,9 +95,22 @@ def run_target(cube, target, methods=ALL_METHODS, pool=POOL, clim_years=None, ls
                 extra["kriging"] = np.sqrt(kv[l, j, ti])
             if lstm is not None:
                 preds["LSTM"] = lstm.predict_cells(avail, l, j, td[ti])
+            if grin is not None:
+                preds["GRIN-style"] = grin.predict_year(td, avail)[l, j, ti]
             mask_type = "replay" if name == "replay" else name.rsplit("_", 1)[0]
             for meth, p in preds.items():
                 e = p - y
+                if by_station:
+                    n_loc = cube.V.shape[0]
+                    key = j * n_loc + l
+                    K = len(cube.depths) * n_loc
+                    nn = np.bincount(key, minlength=K)
+                    ss = np.bincount(key, e ** 2, minlength=K)
+                    for kk in np.flatnonzero(nn):
+                        rows.append(dict(target=target, donor=donor, mask=mask_type, mask_id=name, method=meth,
+                                         depth=cube.depth_labels[kk // n_loc], station=cube.locs[kk % n_loc],
+                                         n=int(nn[kk]), sse=float(ss[kk])))
+                    continue
                 for dep in range(len(cube.depths)):
                     sel = j == dep
                     r = dict(target=target, donor=donor, mask=mask_type, mask_id=name, method=meth,

@@ -12,8 +12,8 @@ import pandas as pd
 from scipy.stats import kendalltau
 
 out = Path(sys.argv[1] if len(sys.argv) > 1 else "results")
-files = sorted(f for f in glob.glob(str(out / "rows_*.csv")) if Path(f).stem.split("_")[1].isdigit()
-               and len(Path(f).stem.split("_")) == 2)
+# rows_<year>.csv plus optional extra-method files rows_<year>_<tag>.csv
+files = sorted(f for f in glob.glob(str(out / "rows_*.csv")) if Path(f).stem.split("_")[1].isdigit())
 R = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
 MASKS = ["random_point", "random_block", "replay"]
 

@@ -1,0 +1,9 @@
+Network,Method,"Storage RMSE, mm (point -> replay)","Wrong dry calls, % (point -> replay)","Dry days missed, % (point -> replay)",95% interval coverage (point -> replay)
+Cook Farm,Boosted trees (random-gap training),4.2 -> 37.6,0.5 -> 7.6,1.0 -> 20.3,95% -> 39%
+Cook Farm,Boosted trees (replayed-outage training),9.9 -> 36.0,2.2 -> 8.4,5.9 -> 23.5,99% -> 92%
+Cook Farm,IDW anomaly,20.9 -> 39.6,5.9 -> 9.1,14.1 -> 21.4,-
+Cook Farm,Climatology,25.2 -> 47.0,7.8 -> 11.8,22.5 -> 31.8,-
+OZNET,Boosted trees (random-gap training),2.9 -> 23.2,1.3 -> 10.3,3.9 -> 48.9,95% -> 53%
+OZNET,Boosted trees (replayed-outage training),6.0 -> 21.8,5.0 -> 9.9,13.8 -> 40.1,99% -> 93%
+OZNET,IDW anomaly,14.2 -> 23.1,12.7 -> 15.2,29.9 -> 36.2,-
+OZNET,Climatology,18.5 -> 35.1,15.4 -> 15.4,62.5 -> 76.5,-

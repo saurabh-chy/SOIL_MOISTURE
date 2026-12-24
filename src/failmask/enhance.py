@@ -57,19 +57,23 @@ def _fit(X, y):
     return HistGradientBoostingRegressor(max_iter=200, learning_rate=0.06, random_state=0).fit(X, y)
 
 
-def run_enhancements(cube, targets, pool, storage_slots, layer_mm=300.0, clim_years=None, log=print):
+def run_enhancements(cube, targets, pool, storage_slots, layer_mm=300.0, clim_years=None, log=print,
+                     dry_quantiles=(10, 25, 50)):
     clim_years = clim_years or sorted(set(cube.year.tolist()))
     W = idw_weights(cube.XY)
     S_idx = list(storage_slots)
+    lw = np.broadcast_to(np.asarray(layer_mm, float), (len(S_idx),))[None, :, None]   # mm per slot
     rows = []
     t0 = time.time()
     for tg in targets:
         P = [y for y in pool if y != tg]
         C = climatology(cube, np.concatenate([cube.year_days(y) for y in clim_years if y != tg]))
         dtr = np.concatenate([cube.year_days(y) for y in P])
-        Str = layer_mm * cube.V[:, S_idx][:, :, dtr].sum(1)
+        Str = (lw * cube.V[:, S_idx][:, :, dtr]).sum(1)
         ok = cube.OBS[:, S_idx][:, :, dtr].all(1)
-        thr = np.array([np.percentile(Str[i][ok[i]], 25) if ok[i].sum() > 50 else np.nan for i in range(Str.shape[0])])
+        thrq = {q: np.array([np.percentile(Str[i][ok[i]], q) if ok[i].sum() > 50 else np.nan for i in range(Str.shape[0])])
+                for q in dry_quantiles}
+        thr = thrq[25]
         for dn in P:
             pat_years = [y for y in P if y != dn]
             rng = np.random.default_rng(100 * tg + dn)
@@ -101,14 +105,14 @@ def run_enhancements(cube, targets, pool, storage_slots, layer_mm=300.0, clim_ye
                 preds["climatology"] = F["clim"][l, j, t]
                 full_ok = truth[:, S_idx].all(1)
                 msk_any = m[:, S_idx].any(1) & full_ok
-                S_true = layer_mm * np.where(full_ok[:, None, :], cube.V[:, S_idx][:, :, td], 0).sum(1)
+                S_true = (lw * np.where(full_ok[:, None, :], cube.V[:, S_idx][:, :, td], 0)).sum(1)
                 ls, ts = np.nonzero(msk_any)
                 okthr = ~np.isnan(thr[ls])
                 for name, p in preds.items():
                     e = p - yt
                     Vh = np.where(m, np.nan, cube.V[:, :, td])
                     Vh[l, j, t] = p
-                    S_hat = layer_mm * np.nan_to_num(Vh[:, S_idx]).sum(1)
+                    S_hat = (lw * np.nan_to_num(Vh[:, S_idx])).sum(1)
                     dry_t = S_true[ls, ts] < thr[ls]
                     dry_h = S_hat[ls, ts] < thr[ls]
                     ds = (S_hat - S_true)[ls, ts][okthr]
@@ -116,6 +120,13 @@ def run_enhancements(cube, targets, pool, storage_slots, layer_mm=300.0, clim_ye
                              st_n=int(okthr.sum()), st_sse=float((ds ** 2).sum()), st_bias=float(ds.mean()) if len(ds) else np.nan,
                              wrong=int((dry_t != dry_h)[okthr].sum()), dry_days=int(dry_t[okthr].sum()),
                              missed_dry=int((dry_t & ~dry_h)[okthr].sum()))
+                    for qq, tq in thrq.items():
+                        okq = ~np.isnan(tq[ls])
+                        dt, dh = S_true[ls, ts] < tq[ls], S_hat[ls, ts] < tq[ls]
+                        r[f"wrong_q{qq}"] = int((dt != dh)[okq].sum())
+                        r[f"missed_q{qq}"] = int((dt & ~dh)[okq].sum())
+                        r[f"dry_q{qq}"] = int(dt[okq].sum())
+                        r[f"n_q{qq}"] = int(okq.sum())
                     if name.startswith("boosted"):
                         s = name.split("on ")[1]
                         r.update(cov80=float((np.abs(e) <= q[s][80]).mean()), cov95=float((np.abs(e) <= q[s][95]).mean()),

@@ -1,8 +1,9 @@
 method,random_point,random_block,replay
-LSTM,3,1,1
-boosted trees,1,4,2
-kriging,4,2,3
-IDW anomaly,5,3,4
-climatology,6,5,5
-persistence,2,7,6
-IDW,7,6,7
+GRIN-style,1,1,1
+LSTM,4,2,2
+boosted trees,2,5,3
+kriging,5,3,4
+IDW anomaly,6,4,5
+climatology,7,6,6
+persistence,3,8,7
+IDW,8,7,8
