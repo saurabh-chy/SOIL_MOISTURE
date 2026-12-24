@@ -8,7 +8,6 @@ import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
 
 from . import masks as MK
-from .caf import DEPTHS
 from .features import climatology, design_matrix, features, idw_weights
 from .kriging import ResidualKriging, fit_variograms
 
@@ -50,10 +49,11 @@ def make_masks(cube, target, donor, seeds=(0, 1, 2)):
     return td, truth, out, k
 
 
-def run_target(cube, target, methods=ALL_METHODS, pool=POOL, lstm_kwargs=None, log=print):
+def run_target(cube, target, methods=ALL_METHODS, pool=POOL, clim_years=None, lstm_kwargs=None, log=print):
     t0 = time.time()
     train_years = [y for y in pool if y != target]
-    train_days = np.concatenate([cube.year_days(y) for y in range(2007, 2017) if y != target])
+    clim_years = clim_years or sorted(set(cube.year.tolist()))
+    train_days = np.concatenate([cube.year_days(y) for y in clim_years if y != target])
     C = climatology(cube, train_days)
     W = idw_weights(cube.XY)
     boosted = train_boosted(cube, train_years, C, W) if "boosted trees" in methods else None
@@ -91,10 +91,10 @@ def run_target(cube, target, methods=ALL_METHODS, pool=POOL, lstm_kwargs=None, l
             mask_type = "replay" if name == "replay" else name.rsplit("_", 1)[0]
             for meth, p in preds.items():
                 e = p - y
-                for dep in range(len(DEPTHS)):
+                for dep in range(len(cube.depths)):
                     sel = j == dep
                     r = dict(target=target, donor=donor, mask=mask_type, mask_id=name, method=meth,
-                             depth=DEPTHS[dep], n=int(sel.sum()), sse=float((e[sel] ** 2).sum()),
+                             depth=cube.depth_labels[dep], n=int(sel.sum()), sse=float((e[sel] ** 2).sum()),
                              sae=float(np.abs(e[sel]).sum()), se=float(e[sel].sum()), missrate=k / truth.sum())
                     if meth in extra:
                         r["cov95"] = float((np.abs(e[sel]) <= 1.96 * extra[meth][sel]).sum())

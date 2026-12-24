@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import numpy as np
 
-from .caf import DEPTHS
 
 
 def idw_weights(XY: np.ndarray, power: float = 2.0) -> np.ndarray:
@@ -89,7 +88,7 @@ def design_matrix(cube, F: dict, sel: np.ndarray, days: np.ndarray):
     XY = cube.XY
     X = np.column_stack([
         F["idw"][l, j, t], F["clim"][l, j, t], F["per"][l, j, t], np.log1p(F["gap"][l, j, t]),
-        F["nav"][l, j, t], F["idwa"][l, j, t], np.array(DEPTHS)[j],
+        F["nav"][l, j, t], F["idwa"][l, j, t], np.array(cube.depths)[j],
         np.sin(2 * np.pi * dd / 365), np.cos(2 * np.pi * dd / 365),
         XY[l, 0] - XY[:, 0].mean(), XY[l, 1] - XY[:, 1].mean(),
     ])

@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import glob
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
@@ -35,6 +35,8 @@ class Cube:
     locs: list
     XY: np.ndarray
     version: np.ndarray
+    depths: list = field(default_factory=lambda: list(DEPTHS))        # depth used as a predictor (cm)
+    depth_labels: list = field(default_factory=lambda: [str(d) for d in DEPTHS])
 
     @property
     def year(self):

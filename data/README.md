@@ -16,15 +16,17 @@ data/raw/oznet/     ISMN download for OZNET (zip, Header+values format)
   `flatsVW_*` flags are not used: at 60-150 cm soil water barely changes within 24 h, so the
   flat-line rule fires on most readings.
 
-## OZNET (second network, in progress)
+## OZNET (second network)
 
 1. Log in at https://ismn.earth/en/ and open Data Access.
 2. Tick only Oceania > OZNET; time range 2001/09/01 to 2021/09/01.
 3. More Options: soil moisture, soil temperature, air temperature, precipitation; all depths.
 4. Download: "Variables stored in separate files (Header+values)"; gap filling OFF; quality
    flags NOT restricted to "Good".
-5. Save the zip in `data/raw/oznet/` (no need to unzip). Read it with `pip install ismn`.
+5. Unzip into `data/raw/oznet/`.
 
 Record the download date and settings here when you download:
 
-- OZNET downloaded: [date], settings as above.
+- OZNET requested 23 Dec 2026 (file Data_separate_files_header_20010901_20210901_14345_QIbr_20261223.zip),
+  settings as above. Soil moisture and soil temperature were returned; no precipitation or air temperature.
+- Unzip into `data/raw/oznet/` so that `data/raw/oznet/OZNET/<station>/*.stm` exists.
