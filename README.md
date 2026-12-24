@@ -65,6 +65,7 @@ results/             result tables (CSV); results/oznet/ for OZNET
 figures/             publication figures (PNG 300 dpi + PDF)
 manuscript/          current manuscript draft (Word export)
 data/                data download instructions (raw data are not stored here)
+notebooks/           download_data.ipynb: fetches Cook Farm and unpacks the OZNET download
 ```
 
 ## Quick start
