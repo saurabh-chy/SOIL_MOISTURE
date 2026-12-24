@@ -13,7 +13,6 @@ Networks:
 - **Cook Agronomy Farm** (Washington, USA): one 37 ha dryland field, 42 stations x 5 depths (30-150 cm), 2007-2016.
 - **OZNET** (Murrumbidgee, Australia): regional network, 38 stations x 4 depth slots (surface, 0-30, 30-60, 60-90 cm),
   2001-2021 (analysed 2006-2010, when the network was complete). Data via ISMN.
-- Planned: TERENO Rollesbroich (Germany).
 
 ## Results (Cook Farm 2011-2015 and OZNET 2006-2010; 16 target/donor year pairs each)
 
@@ -59,13 +58,12 @@ scripts/
   robust_stats.py               station / year-pair / two-way bootstraps
   gee_failure.py                failure model with cluster-robust (GEE) inference
   node_influence.py             extra error when each station is lost (E5)
+  summarize_mask_experiment.py  RMSE, gap, rank and depth tables
   make_figures.py, make_tables.py  Figures 1-6 and Tables 1-3
-manuscript/          current manuscript draft (Word export)
+pilot/               the original pilot scripts, kept for the record (superseded by src/ and scripts/)
+results/             result tables (CSV); results/oznet/ for OZNET
 figures/             publication figures (PNG 300 dpi + PDF)
-  summarize_mask_experiment.py  tables for the paper
-pilot/               the original pilot scripts (failure census, logistic model,
-                     decision and interval-coverage analysis); being migrated into src/
-results/             result tables (CSV)
+manuscript/          current manuscript draft (Word export)
 data/                data download instructions (raw data are not stored here)
 ```
 
@@ -93,12 +91,16 @@ python scripts/run_enhancements.py --network oznet --out results/oznet
 python scripts/run_mask_experiment.py --targets 2012 2013 2014 2015 --methods GRIN-style --tag _grin
 python scripts/run_extended.py --network caf && python scripts/robust_stats.py caf
 python scripts/gee_failure.py caf && python scripts/node_influence.py --network caf
+python scripts/run_mask_experiment.py --network oznet --raw data/raw/oznet --pool 2006 2007 2008 2009 2010 \
+    --targets 2007 2008 2009 2010 --methods GRIN-style --tag _grin --out results/oznet
+python scripts/run_extended.py --network oznet && python scripts/robust_stats.py oznet
+python scripts/gee_failure.py oznet && python scripts/node_influence.py --network oznet
 python scripts/make_figures.py && python scripts/make_tables.py
 ```
 
 Run a subset of methods with `--methods climatology persistence IDW "IDW anomaly" kriging "boosted trees" LSTM`.
 
-### Pilot analyses
+### Pilot analyses (superseded; kept for the record)
 
 ```bash
 cd pilot
