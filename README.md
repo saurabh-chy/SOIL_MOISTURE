@@ -60,6 +60,7 @@ scripts/
   gee_failure.py                failure model with cluster-robust (GEE) inference
   node_influence.py             extra error when each station is lost (E5)
   make_figures.py, make_tables.py  Figures 1-6 and Tables 1-3
+manuscript/          current manuscript draft (Word export)
 figures/             publication figures (PNG 300 dpi + PDF)
   summarize_mask_experiment.py  tables for the paper
 pilot/               the original pilot scripts (failure census, logistic model,
