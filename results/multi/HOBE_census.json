@@ -1,0 +1,32 @@
+{
+ "network": "HOBE",
+ "stations": 32,
+ "slots": [
+  "0-5",
+  "20-25",
+  "50-55"
+ ],
+ "window": [
+  2010,
+  2011,
+  2012,
+  2013,
+  2014
+ ],
+ "missing_share": 0.2724996354922756,
+ "outages": 582,
+ "median_outage_days": 56.0,
+ "p90_outage_days": 168.79999999999995,
+ "share_missing_days_in_outages_over_30d": 0.9571953659330945,
+ "p_miss_given_miss": 0.9868280195485222,
+ "p_miss_given_ok": 0.005048743481976248,
+ "all_depths_given_any": 0.6794899978017147,
+ "all_depths_given_any_if_independent": 0.032714505291527814,
+ "days_over_90pct_missing": 0,
+ "days": 1825,
+ "month_min": 0.11224018475750577,
+ "month_max": 0.528944731365143,
+ "station_min": 0.0,
+ "station_max": 0.517555266579974,
+ "median_neighbour_km": 1.120154628743707
+}

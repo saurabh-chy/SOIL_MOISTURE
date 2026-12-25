@@ -1,0 +1,33 @@
+{
+ "network": "CTP_SMTMN",
+ "stations": 57,
+ "slots": [
+  "0-5",
+  "10-10",
+  "20-20",
+  "40-40"
+ ],
+ "window": [
+  2011,
+  2012,
+  2013,
+  2014,
+  2015
+ ],
+ "missing_share": 0.07536006867535,
+ "outages": 468,
+ "median_outage_days": 9.0,
+ "p90_outage_days": 155.20000000000005,
+ "share_missing_days_in_outages_over_30d": 0.9282072917765355,
+ "p_miss_given_miss": 0.9842381170179081,
+ "p_miss_given_ok": 0.0013418316001341832,
+ "all_depths_given_any": 0.17068341253677302,
+ "all_depths_given_any_if_independent": 0.00010455421184809248,
+ "days_over_90pct_missing": 0,
+ "days": 1825,
+ "month_min": 0.05601788597689728,
+ "month_max": 0.10393175801549172,
+ "station_min": 0.0,
+ "station_max": 0.41027397260273973,
+ "median_neighbour_km": 4.932367589049839
+}

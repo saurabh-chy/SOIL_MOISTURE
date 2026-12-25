@@ -1,0 +1,32 @@
+{
+ "network": "TERENO",
+ "stations": 5,
+ "slots": [
+  "5-5",
+  "20-20",
+  "50-50"
+ ],
+ "window": [
+  2015,
+  2016,
+  2017,
+  2018,
+  2019
+ ],
+ "missing_share": 0.045114155251141555,
+ "outages": 172,
+ "median_outage_days": 3.0,
+ "p90_outage_days": 17.0,
+ "share_missing_days_in_outages_over_30d": 0.38785425101214577,
+ "p_miss_given_miss": 0.8607287449392712,
+ "p_miss_given_ok": 0.006583732057416268,
+ "all_depths_given_any": 0.3219645293315143,
+ "all_depths_given_any_if_independent": 0.0006312967711130181,
+ "days_over_90pct_missing": 0,
+ "days": 1825,
+ "month_min": 0.014623655913978495,
+ "month_max": 0.07741935483870968,
+ "station_min": 0.008949771689497716,
+ "station_max": 0.07981735159817352,
+ "median_neighbour_km": 12.666965087676285
+}

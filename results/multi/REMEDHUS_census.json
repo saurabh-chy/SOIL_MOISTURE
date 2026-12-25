@@ -1,0 +1,30 @@
+{
+ "network": "REMEDHUS",
+ "stations": 20,
+ "slots": [
+  "0-5"
+ ],
+ "window": [
+  2014,
+  2015,
+  2016,
+  2017,
+  2018
+ ],
+ "missing_share": 0.022955086669989477,
+ "outages": 154,
+ "median_outage_days": 2.0,
+ "p90_outage_days": 14.0,
+ "share_missing_days_in_outages_over_30d": 0.09891435464414958,
+ "p_miss_given_miss": 0.8181818181818182,
+ "p_miss_given_ok": 0.00436644078369106,
+ "all_depths_given_any": 0.0,
+ "all_depths_given_any_if_independent": NaN,
+ "days_over_90pct_missing": 0,
+ "days": 1825,
+ "month_min": 0.004887585532746823,
+ "month_max": 0.06321277289019224,
+ "station_min": 0.0,
+ "station_max": 0.06904109589041096,
+ "median_neighbour_km": 5.00665949773735
+}

@@ -50,7 +50,7 @@ def make_masks(cube, target, donor, seeds=(0, 1, 2)):
 
 
 def run_target(cube, target, methods=ALL_METHODS, pool=POOL, clim_years=None, lstm_kwargs=None, grin_kwargs=None,
-               log=print, by_station=False, extra_masks=None, group_fn=None):
+               log=print, by_station=False, extra_masks=None, group_fn=None, seeds=(0, 1, 2)):
     t0 = time.time()
     train_years = [y for y in pool if y != target]
     clim_years = clim_years or sorted(set(cube.year.tolist()))
@@ -72,7 +72,7 @@ def run_target(cube, target, methods=ALL_METHODS, pool=POOL, clim_years=None, ls
     log(f"[{target}] models ready in {time.time() - t0:.0f}s")
     rows = []
     for donor in [y for y in pool if y != target]:
-        td, truth, M, k = make_masks(cube, target, donor)
+        td, truth, M, k = make_masks(cube, target, donor, seeds=seeds)
         if extra_masks is not None:
             M.update(extra_masks(cube, target, donor, td, truth, k))
         for name, m in M.items():

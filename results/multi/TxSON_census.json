@@ -1,0 +1,30 @@
+{
+ "network": "TxSON",
+ "stations": 40,
+ "slots": [
+  "5-5"
+ ],
+ "window": [
+  2015,
+  2016,
+  2017,
+  2018,
+  2019
+ ],
+ "missing_share": 0.01039794784564946,
+ "outages": 125,
+ "median_outage_days": 1.0,
+ "p90_outage_days": 11.0,
+ "share_missing_days_in_outages_over_30d": 0.48284960422163586,
+ "p_miss_given_miss": 0.83841059602649,
+ "p_miss_given_ok": 0.0017336070120936426,
+ "all_depths_given_any": 0.0,
+ "all_depths_given_any_if_independent": NaN,
+ "days_over_90pct_missing": 0,
+ "days": 1825,
+ "month_min": 0.00564516129032258,
+ "month_max": 0.02049852410626435,
+ "station_min": 0.0,
+ "station_max": 0.13389355742296918,
+ "median_neighbour_km": 0.7914175739465407
+}

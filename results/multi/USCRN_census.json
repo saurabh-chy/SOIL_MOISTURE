@@ -1,0 +1,34 @@
+{
+ "network": "USCRN",
+ "stations": 115,
+ "slots": [
+  "5-5",
+  "10-10",
+  "20-20",
+  "50-50",
+  "100-100"
+ ],
+ "window": [
+  2012,
+  2013,
+  2014,
+  2015,
+  2016
+ ],
+ "missing_share": 0.15724013279557583,
+ "outages": 6142,
+ "median_outage_days": 3.0,
+ "p90_outage_days": 69.0,
+ "share_missing_days_in_outages_over_30d": 0.8199122137671775,
+ "p_miss_given_miss": 0.9581499341164597,
+ "p_miss_given_ok": 0.007874159793437242,
+ "all_depths_given_any": 0.22464967630910432,
+ "all_depths_given_any_if_independent": 0.00015810766665554587,
+ "days_over_90pct_missing": 0,
+ "days": 1825,
+ "month_min": 0.09061807436591972,
+ "month_max": 0.31250648273000725,
+ "station_min": 0.0,
+ "station_max": 1.0,
+ "median_neighbour_km": 170.0854315642812
+}

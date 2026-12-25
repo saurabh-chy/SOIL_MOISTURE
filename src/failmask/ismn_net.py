@@ -64,10 +64,10 @@ def auto_slots(files, min_share: float = 0.25, max_slots: int = 6):
 
 
 def load_ismn_network(root: str | Path, network: str = "OZNET", slots=OZNET_SLOTS, mid_cm=OZNET_MID_CM,
-                      min_hours: int = 12, start=None, end=None) -> Cube:
+                      min_hours: int = 12, start=None, end=None, plausible: bool = False) -> Cube:
     """slots="auto" picks depth slots from the network's own depth ranges (for any ISMN network)."""
     root = Path(root)
-    files = sorted(glob.glob(str(root / network / "*" / f"{network}_*_sm_*.stm")))
+    files = sorted(glob.glob(str(root / network / "*" / "*_sm_*.stm")))
     if not files:
         raise FileNotFoundError(f"no soil-moisture .stm files under {root}/{network}")
     if isinstance(slots, str) and slots == "auto":
@@ -84,12 +84,17 @@ def load_ismn_network(root: str | Path, network: str = "OZNET", slots=OZNET_SLOT
             continue
         df = r["df"]
         ok = df.flag.str[0].isin(["G", "D"]) & df.v.notna()
+        if plausible:                                   # optional: drop values outside the ISMN C-flag limits
+            ok &= (df.v >= 0) & (df.v <= 0.6)
         ts = pd.to_datetime(df.date + " " + df.time, format="%Y/%m/%d %H:%M")
         d = pd.DataFrame({"t": ts[ok], "v": df.v[ok]})
         d["day"] = d.t.dt.floor("D")
         d["hour"] = d.t.dt.floor("h")
         daily = d.groupby("day").agg(v=("v", "mean"), hours=("hour", "nunique"))
-        daily = daily[daily.hours >= min_hours].v
+        # sub-daily sensors need min_hours distinct hours; daily or sparse sensors (e.g. GPS reflectometry)
+        # need half their usual number of readings per day (hourly records keep the min_hours rule unchanged)
+        thr = min(min_hours, max(1, int(np.ceil(0.5 * daily.hours.median())))) if len(daily) else min_hours
+        daily = daily[daily.hours >= thr].v
         recs.append(dict(station=station, slot=slot, lat=r["lat"], lon=r["lon"], sensor=r["sensor"], daily=daily))
     stations = sorted({r["station"] for r in recs})
     all_days = pd.concat([r["daily"] for r in recs]).index

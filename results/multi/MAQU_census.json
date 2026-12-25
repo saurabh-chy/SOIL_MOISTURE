@@ -1,0 +1,34 @@
+{
+ "network": "MAQU",
+ "stations": 20,
+ "slots": [
+  "5-5",
+  "10-10",
+  "20-20",
+  "40-40",
+  "80-80"
+ ],
+ "window": [
+  2009,
+  2010,
+  2011,
+  2012,
+  2013
+ ],
+ "missing_share": 0.3007380563044151,
+ "outages": 524,
+ "median_outage_days": 5.0,
+ "p90_outage_days": 232.0,
+ "share_missing_days_in_outages_over_30d": 0.9471843404655538,
+ "p_miss_given_miss": 0.9851202728930188,
+ "p_miss_given_ok": 0.006425418347857983,
+ "all_depths_given_any": 0.6702533064335351,
+ "all_depths_given_any_if_independent": 0.0028750015088828467,
+ "days_over_90pct_missing": 66,
+ "days": 1825,
+ "month_min": 0.1858974358974359,
+ "month_max": 0.39244444444444443,
+ "station_min": 0.13534246575342465,
+ "station_max": 0.6728767123287671,
+ "median_neighbour_km": 5.767321651076605
+}

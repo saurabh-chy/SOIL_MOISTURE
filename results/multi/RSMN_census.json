@@ -1,0 +1,30 @@
+{
+ "network": "RSMN",
+ "stations": 20,
+ "slots": [
+  "0-5"
+ ],
+ "window": [
+  2015,
+  2016,
+  2017,
+  2018,
+  2019
+ ],
+ "missing_share": 0.11846856256154696,
+ "outages": 268,
+ "median_outage_days": 1.0,
+ "p90_outage_days": 15.0,
+ "share_missing_days_in_outages_over_30d": 0.8350125944584383,
+ "p_miss_given_miss": 0.9331988908495085,
+ "p_miss_given_ok": 0.009009619292778756,
+ "all_depths_given_any": 0.0,
+ "all_depths_given_any_if_independent": NaN,
+ "days_over_90pct_missing": 30,
+ "days": 1825,
+ "month_min": 0.06817353262850893,
+ "month_max": 0.18608058608058609,
+ "station_min": 0.0,
+ "station_max": 0.48712328767123286,
+ "median_neighbour_km": 62.40979500051003
+}

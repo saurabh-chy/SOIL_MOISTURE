@@ -1,0 +1,32 @@
+{
+ "network": "iRON",
+ "stations": 7,
+ "slots": [
+  "5-5",
+  "20-20",
+  "50-50"
+ ],
+ "window": [
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "missing_share": 0.12712328767123288,
+ "outages": 56,
+ "median_outage_days": 10.0,
+ "p90_outage_days": 135.5,
+ "share_missing_days_in_outages_over_30d": 0.9542282430213465,
+ "p_miss_given_miss": 0.98870868404845,
+ "p_miss_given_ok": 0.001585260072383573,
+ "all_depths_given_any": 0.8538633818589025,
+ "all_depths_given_any_if_independent": 0.0061236292683555515,
+ "days_over_90pct_missing": 0,
+ "days": 1825,
+ "month_min": 0.08551307847082495,
+ "month_max": 0.17142857142857143,
+ "station_min": 0.011689497716894977,
+ "station_max": 0.6301369863013698,
+ "median_neighbour_km": 1.4598287880884395
+}

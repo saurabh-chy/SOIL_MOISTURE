@@ -1,0 +1,34 @@
+{
+ "network": "FMI",
+ "stations": 26,
+ "slots": [
+  "5-5",
+  "10-10",
+  "20-20",
+  "40-40",
+  "80-80"
+ ],
+ "window": [
+  2015,
+  2016,
+  2017,
+  2018,
+  2019
+ ],
+ "missing_share": 0.19860514928037196,
+ "outages": 746,
+ "median_outage_days": 3.0,
+ "p90_outage_days": 51.5,
+ "share_missing_days_in_outages_over_30d": 0.8776852257781674,
+ "p_miss_given_miss": 0.9677192982456141,
+ "p_miss_given_ok": 0.008023832304079326,
+ "all_depths_given_any": 0.6586515224746254,
+ "all_depths_given_any_if_independent": 0.00032177329166793706,
+ "days_over_90pct_missing": 0,
+ "days": 1825,
+ "month_min": 0.1388028895768834,
+ "month_max": 0.2374433923425278,
+ "station_min": 0.0,
+ "station_max": 0.9112282701624395,
+ "median_neighbour_km": 0.008895594131201506
+}

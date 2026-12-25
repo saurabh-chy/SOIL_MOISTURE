@@ -1,0 +1,33 @@
+{
+ "network": "SMOSMANIA",
+ "stations": 21,
+ "slots": [
+  "5-5",
+  "10-10",
+  "20-20",
+  "30-30"
+ ],
+ "window": [
+  2017,
+  2018,
+  2019,
+  2020,
+  2021
+ ],
+ "missing_share": 0.040492736565787474,
+ "outages": 1358,
+ "median_outage_days": 1.0,
+ "p90_outage_days": 7.0,
+ "share_missing_days_in_outages_over_30d": 0.5022860875244938,
+ "p_miss_given_miss": 0.7783766127715173,
+ "p_miss_given_ok": 0.009363579948976073,
+ "all_depths_given_any": 0.2501492537313433,
+ "all_depths_given_any_if_independent": 1.713336482953882e-05,
+ "days_over_90pct_missing": 10,
+ "days": 1825,
+ "month_min": 0.023527406018242263,
+ "month_max": 0.06162618136374287,
+ "station_min": 0.008767123287671232,
+ "station_max": 0.1416747137536212,
+ "median_neighbour_km": 30.821522184665252
+}

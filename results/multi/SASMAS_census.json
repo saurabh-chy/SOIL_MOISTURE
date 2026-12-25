@@ -1,0 +1,28 @@
+{
+ "network": "SASMAS",
+ "stations": 14,
+ "slots": [
+  "0-5",
+  "0-30"
+ ],
+ "window": [
+  2006,
+  2007
+ ],
+ "missing_share": 0.09949686245689411,
+ "outages": 145,
+ "median_outage_days": 3.0,
+ "p90_outage_days": 30.0,
+ "share_missing_days_in_outages_over_30d": 0.5494318181818182,
+ "p_miss_given_miss": 0.9176136363636364,
+ "p_miss_given_ok": 0.009118923338154833,
+ "all_depths_given_any": 0.33819018404907975,
+ "all_depths_given_any_if_independent": 0.05235902629071335,
+ "days_over_90pct_missing": 0,
+ "days": 730,
+ "month_min": 0.04024144869215292,
+ "month_max": 0.22642719692110327,
+ "station_min": 0.0,
+ "station_max": 0.2903448275862069,
+ "median_neighbour_km": 8.365007324449394
+}

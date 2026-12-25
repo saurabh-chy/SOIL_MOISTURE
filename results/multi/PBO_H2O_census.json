@@ -1,0 +1,30 @@
+{
+ "network": "PBO_H2O",
+ "stations": 155,
+ "slots": [
+  "0-5"
+ ],
+ "window": [
+  2012,
+  2013,
+  2014,
+  2015,
+  2016
+ ],
+ "missing_share": 0.1619554438821266,
+ "outages": 5902,
+ "median_outage_days": 2.0,
+ "p90_outage_days": 11.0,
+ "share_missing_days_in_outages_over_30d": 0.5706688783724447,
+ "p_miss_given_miss": 0.8575128900618234,
+ "p_miss_given_ok": 0.02777293070679727,
+ "all_depths_given_any": 0.0,
+ "all_depths_given_any_if_independent": NaN,
+ "days_over_90pct_missing": 0,
+ "days": 1825,
+ "month_min": 0.05782344268337634,
+ "month_max": 0.37402234636871506,
+ "station_min": 0.0027397260273972603,
+ "station_max": 0.6263013698630137,
+ "median_neighbour_km": 56.67500548416921
+}
