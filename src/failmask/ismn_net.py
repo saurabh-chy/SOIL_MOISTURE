@@ -38,12 +38,40 @@ def _read_stm(path: str):
     return dict(lat=lat, lon=lon, d0=d0, d1=d1, sensor=sensor[0] if sensor else "", df=df)
 
 
+def auto_slots(files, min_share: float = 0.25, max_slots: int = 6):
+    """Depth slots for any ISMN network: every (from, to) depth range used at >= min_share of stations."""
+    seen = {}
+    for f in files:
+        with open(f) as fh:
+            h = fh.readline().split()
+        seen.setdefault((float(h[6]), float(h[7])), set()).add(Path(f).parent.name)
+    n_st = len({Path(f).parent.name for f in files})
+    # merge ranges that start at the same depth and whose midpoints are within 3 cm (e.g. 0-5 and 0-8 cm probes)
+    groups = []
+    for k in sorted(seen, key=lambda k: (k[0], k[1])):
+        g = next((g for g in groups if abs(g["top"] - k[0]) < 1e-6 and abs(g["mid"] - (k[0] + k[1]) / 2) <= 0.03), None)
+        if g is None:
+            groups.append(dict(top=k[0], mid=(k[0] + k[1]) / 2, ranges=[k], st=set(seen[k])))
+        else:
+            g["ranges"].append(k)
+            g["st"] |= seen[k]
+    keep = [g for g in groups if len(g["st"]) >= min_share * n_st]
+    keep = sorted(keep, key=lambda g: -len(g["st"]))[:max_slots]
+    keep = sorted(keep, key=lambda g: g["mid"])
+    slots = [(f"{g['ranges'][0][0] * 100:g}-{max(b for _, b in g['ranges']) * 100:g}", g["ranges"]) for g in keep]
+    mid = [100 * g["mid"] for g in keep]
+    return slots, mid
+
+
 def load_ismn_network(root: str | Path, network: str = "OZNET", slots=OZNET_SLOTS, mid_cm=OZNET_MID_CM,
                       min_hours: int = 12, start=None, end=None) -> Cube:
+    """slots="auto" picks depth slots from the network's own depth ranges (for any ISMN network)."""
     root = Path(root)
     files = sorted(glob.glob(str(root / network / "*" / f"{network}_*_sm_*.stm")))
     if not files:
         raise FileNotFoundError(f"no soil-moisture .stm files under {root}/{network}")
+    if isinstance(slots, str) and slots == "auto":
+        slots, mid_cm = auto_slots(files)
     recs = []
     for f in files:
         station = Path(f).parent.name

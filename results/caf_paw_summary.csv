@@ -1,0 +1,7 @@
+method,test_mask,depletion_rmse_mm,depletion_bias_mm,wrong_pct,trigger_days_pct,missed_pct_of_triggers,false_pct_of_nontrigger
+IDW anomaly,random point,18.18,-1.5,5.47,48.06,6.7,4.33
+IDW anomaly,replay,32.19,-4.59,8.58,44.48,12.93,5.1
+boosted trees,random point,3.61,-0.14,0.55,48.06,0.66,0.45
+boosted trees,replay,27.76,-3.73,6.33,44.48,9.76,3.59
+climatology,random point,22.86,-8.13,6.99,48.06,11.26,3.04
+climatology,replay,38.85,-14.91,10.21,44.48,18.94,3.22

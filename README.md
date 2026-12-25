@@ -50,6 +50,7 @@ src/failmask/        the package
   enhance.py         training on realistic gaps, interval coverage, storage decisions
   grin.py            GRIN-style graph recurrent imputation (TensorFlow re-implementation)
   failmodel.py       two-level Markov failure simulator for model-based masks
+  api.py             realistic_masks() and optimism_gap(): the three-line entry point
   experiment.py      run every method under every mask for one target year
 scripts/
   failure_census.py             failure census and logistic failure model (any network)
@@ -60,6 +61,8 @@ scripts/
   gee_failure.py                failure model with cluster-robust (GEE) inference
   node_influence.py             extra error when each station is lost (E5)
   run_strata.py                 accuracy by season and wetness class
+  run_gapaware.py               gap-aware prediction intervals; plant-available-water irrigation triggers (Cook Farm)
+  run_synthetic.py              synthetic known-truth test of scoring bias
   summarize_mask_experiment.py  RMSE, gap, rank and depth tables
   make_figures.py, make_tables.py  Figures 1-6 and Tables 1-3
 pilot/               the original pilot scripts, kept for the record (superseded by src/ and scripts/)
@@ -67,7 +70,22 @@ results/             result tables (CSV); results/oznet/ for OZNET
 figures/             publication figures (PNG 300 dpi + PDF)
 manuscript/          current manuscript draft (Word export)
 data/                data download instructions (raw data are not stored here)
-notebooks/           download_data.ipynb: fetches Cook Farm and unpacks the OZNET download
+notebooks/           download_data.ipynb (data); official_grin_colab.ipynb (authors' GRIN on a Colab GPU)
+tests/               pytest checks of the mask generators
+```
+
+## Use it on your own network
+
+```bash
+pip install git+https://github.com/saurabh-chy/SOIL_MOISTURE.git
+```
+
+```python
+from failmask import load_ismn_network, realistic_masks, optimism_gap
+cube = load_ismn_network("path/to/ismn_download", network="SCAN", slots="auto")
+days, truth, masks = realistic_masks(cube, target_year=2015, donor_year=2014)
+# masks["replay"], masks["random_block"], masks["random_point"]: hide these recorded values,
+# reconstruct them with your method, and compare errors (optimism_gap(rmse_replay, rmse_point))
 ```
 
 ## Quick start
@@ -99,6 +117,9 @@ python scripts/run_mask_experiment.py --network oznet --raw data/raw/oznet --poo
 python scripts/run_extended.py --network oznet && python scripts/robust_stats.py oznet
 python scripts/gee_failure.py oznet && python scripts/node_influence.py --network oznet
 python scripts/run_strata.py --network caf && python scripts/run_strata.py --network oznet
+OMP_NUM_THREADS=1 python scripts/run_gapaware.py --network caf   # and --network oznet
+python scripts/run_synthetic.py
+python -m pytest -q tests
 python scripts/make_figures.py && python scripts/make_tables.py
 ```
 

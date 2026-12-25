@@ -1,0 +1,17 @@
+level,calib,variant,test_mask,coverage,mean_halfwidth
+80,block,gap-aware,random point,0.8348,0.0079
+80,block,gap-aware,replay,0.7491,0.0404
+80,block,global,random point,0.9796,0.044
+80,block,global,replay,0.7676,0.044
+80,random,gap-aware,random point,0.7904,0.0061
+80,random,gap-aware,replay,0.6364,0.0331
+80,random,global,random point,0.7957,0.006
+80,random,global,replay,0.2332,0.006
+95,block,gap-aware,random point,0.9565,0.0253
+95,block,gap-aware,replay,0.9218,0.0752
+95,block,global,random point,0.9941,0.0838
+95,block,global,replay,0.9338,0.0838
+95,random,gap-aware,random point,0.9431,0.0202
+95,random,gap-aware,replay,0.8414,0.0632
+95,random,global,random point,0.9449,0.0216
+95,random,global,replay,0.5329,0.0216

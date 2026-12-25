@@ -60,10 +60,13 @@ def random_block(truth: np.ndarray, k: int, lengths: np.ndarray, rng: np.random.
     n_loc, n_dep, n = truth.shape
     m = np.zeros(truth.shape, bool)
     tries = 0
-    while (m & truth).sum() < k and tries < max_tries:
+    hidden = 0                                   # running count of hidden recorded cells (same result, faster)
+    while hidden < k and tries < max_tries:
         L = int(rng.choice(lengths))
         l, j = rng.integers(n_loc), rng.integers(n_dep)
         t0 = rng.integers(0, max(1, n - L))
+        seg = m[l, j, t0:t0 + L]
+        hidden += int((truth[l, j, t0:t0 + L] & ~seg).sum())
         m[l, j, t0:t0 + L] = True
         tries += 1
     return m & truth

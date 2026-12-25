@@ -1,0 +1,9 @@
+calib,variant,test_mask,min,max
+block,gap-aware,random point,0.921,0.983
+block,gap-aware,replay,0.819,0.986
+block,global,random point,0.995,0.999
+block,global,replay,0.842,0.996
+random,gap-aware,random point,0.898,0.971
+random,gap-aware,replay,0.758,0.979
+random,global,random point,0.902,0.972
+random,global,replay,0.197,0.722
