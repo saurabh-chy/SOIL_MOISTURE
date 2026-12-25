@@ -1,0 +1,21 @@
+method,season,random_block,random_point,replay,gap
+IDW anomaly,autumn,0.0436,0.0433,0.0528,0.2182
+IDW anomaly,spring,0.0452,0.0442,0.05,0.1294
+IDW anomaly,summer,0.0554,0.056,0.0626,0.1191
+IDW anomaly,winter,0.0537,0.0551,0.0593,0.0762
+boosted trees,autumn,0.0456,0.0071,0.0491,5.9533
+boosted trees,spring,0.0452,0.0086,0.0427,3.9736
+boosted trees,summer,0.0571,0.0061,0.0589,8.6755
+boosted trees,winter,0.0491,0.0158,0.0626,2.9557
+climatology,autumn,0.0455,0.0458,0.0535,0.1666
+climatology,spring,0.0456,0.0451,0.049,0.0866
+climatology,summer,0.0637,0.065,0.0723,0.1111
+climatology,winter,0.0652,0.0662,0.0699,0.0565
+kriging,autumn,0.0428,0.0426,0.0521,0.224
+kriging,spring,0.0437,0.0428,0.0479,0.1192
+kriging,summer,0.0565,0.0569,0.0646,0.1337
+kriging,winter,0.0527,0.0539,0.0581,0.0779
+persistence,autumn,0.0825,0.0072,0.076,9.5608
+persistence,spring,0.0567,0.0085,0.0452,4.3371
+persistence,summer,0.0863,0.0061,0.0873,13.3795
+persistence,winter,0.0577,0.0161,0.0716,3.4448

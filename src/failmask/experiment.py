@@ -50,7 +50,7 @@ def make_masks(cube, target, donor, seeds=(0, 1, 2)):
 
 
 def run_target(cube, target, methods=ALL_METHODS, pool=POOL, clim_years=None, lstm_kwargs=None, grin_kwargs=None,
-               log=print, by_station=False, extra_masks=None):
+               log=print, by_station=False, extra_masks=None, group_fn=None):
     t0 = time.time()
     train_years = [y for y in pool if y != target]
     clim_years = clim_years or sorted(set(cube.year.tolist()))
@@ -100,6 +100,13 @@ def run_target(cube, target, methods=ALL_METHODS, pool=POOL, clim_years=None, ls
             mask_type = "replay" if name == "replay" else name.rsplit("_", 1)[0]
             for meth, p in preds.items():
                 e = p - y
+                if group_fn is not None:
+                    g = group_fn(td[ti], j)
+                    for gv in np.unique(g):
+                        sel = g == gv
+                        rows.append(dict(target=target, donor=donor, mask=mask_type, mask_id=name, method=meth,
+                                         group=gv, n=int(sel.sum()), sse=float((e[sel] ** 2).sum())))
+                    continue
                 if by_station:
                     n_loc = cube.V.shape[0]
                     key = j * n_loc + l

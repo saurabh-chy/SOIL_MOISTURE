@@ -30,6 +30,7 @@ Networks:
 | Truly dry days missed, random gaps -> real outages | 1% -> 20% | 4% -> 49% |
 | Error change from training on replayed gaps | -3% (n.s.) | -6% |
 | Top 20% of stations' share of extra error when one is lost | 55% | 58% |
+| Optimism gap positive in every season and wetness class | yes | yes |
 
 Full tables: [`results/tables.md`](results/tables.md). Figures 1-6: [`figures/`](figures/).
 Methods: climatology, persistence, IDW, IDW anomaly, residual kriging, boosted trees, an
@@ -58,6 +59,7 @@ scripts/
   robust_stats.py               station / year-pair / two-way bootstraps
   gee_failure.py                failure model with cluster-robust (GEE) inference
   node_influence.py             extra error when each station is lost (E5)
+  run_strata.py                 accuracy by season and wetness class
   summarize_mask_experiment.py  RMSE, gap, rank and depth tables
   make_figures.py, make_tables.py  Figures 1-6 and Tables 1-3
 pilot/               the original pilot scripts, kept for the record (superseded by src/ and scripts/)
@@ -96,6 +98,7 @@ python scripts/run_mask_experiment.py --network oznet --raw data/raw/oznet --poo
     --targets 2007 2008 2009 2010 --methods GRIN-style --tag _grin --out results/oznet
 python scripts/run_extended.py --network oznet && python scripts/robust_stats.py oznet
 python scripts/gee_failure.py oznet && python scripts/node_influence.py --network oznet
+python scripts/run_strata.py --network caf && python scripts/run_strata.py --network oznet
 python scripts/make_figures.py && python scripts/make_tables.py
 ```
 
