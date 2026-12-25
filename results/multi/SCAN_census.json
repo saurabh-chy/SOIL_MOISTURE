@@ -1,0 +1,34 @@
+{
+ "network": "SCAN",
+ "stations": 212,
+ "slots": [
+  "5.08-5.08",
+  "10.16-10.16",
+  "20.32-20.32",
+  "50.8-50.8",
+  "101.6-101.6"
+ ],
+ "window": [
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "missing_share": 0.1656829014590038,
+ "outages": 10801,
+ "median_outage_days": 3.0,
+ "p90_outage_days": 47.0,
+ "share_missing_days_in_outages_over_30d": 0.8550267490199932,
+ "p_miss_given_miss": 0.9634312858512654,
+ "p_miss_given_ok": 0.007114588845843618,
+ "all_depths_given_any": 0.24863100168059118,
+ "all_depths_given_any_if_independent": 0.00018393223475096946,
+ "days_over_90pct_missing": 0,
+ "days": 1815,
+ "month_min": 0.1316368893663868,
+ "month_max": 0.19498752758949445,
+ "station_min": 0.0,
+ "station_max": 0.9647540983606557,
+ "median_neighbour_km": 66.3587239890891
+}

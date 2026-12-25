@@ -1,0 +1,33 @@
+{
+ "network": "SNOTEL",
+ "stations": 495,
+ "slots": [
+  "5.08-5.08",
+  "10.16-10.16",
+  "20.32-20.32",
+  "50.8-50.8"
+ ],
+ "window": [
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "missing_share": 0.07100171172124936,
+ "outages": 4305,
+ "median_outage_days": 3.0,
+ "p90_outage_days": 86.59999999999991,
+ "share_missing_days_in_outages_over_30d": 0.9063784303770409,
+ "p_miss_given_miss": 0.9770188659077548,
+ "p_miss_given_ok": 0.0016920736567019605,
+ "all_depths_given_any": 0.3752675386444709,
+ "all_depths_given_any_if_independent": 0.00013070264516582691,
+ "days_over_90pct_missing": 0,
+ "days": 1816,
+ "month_min": 0.05645429209501486,
+ "month_max": 0.07867542613636364,
+ "station_min": 0.0,
+ "station_max": 0.9852786540483701,
+ "median_neighbour_km": 14.220672398444615
+}

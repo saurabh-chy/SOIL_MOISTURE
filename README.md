@@ -14,7 +14,10 @@ Networks:
 - **OZNET** (Murrumbidgee, Australia): regional network, 38 stations x 4 depth slots (surface, 0-30, 30-60, 60-90 cm),
   2001-2021 (analysed 2006-2010, when the network was complete). Data via ISMN.
 
-## Results (Cook Farm 2011-2015 and OZNET 2006-2010; 16 target/donor year pairs each)
+## Results
+
+Cook Farm 2011-2015 and OZNET 2006-2010 in depth (16 target/donor year pairs each), plus 16 further ISMN networks
+on five continents (1,289 stations; `results/multi/`, Figure 7).
 
 ![Figure 2](figures/fig2_rmse_by_mask.png)
 
@@ -31,6 +34,9 @@ Networks:
 | Error change from training on replayed gaps | -3% (n.s.) | -6% |
 | Top 20% of stations' share of extra error when one is lost | 55% | 58% |
 | Optimism gap positive in every season and wetness class | yes | yes |
+
+Across all 18 networks the optimism gap was positive for boosted trees and persistence in 18/18 networks
+(median +241% and +274%), for kriging in 13/13 and for IDW anomaly and climatology in 17/18 (median +17-19%).
 
 Full tables: [`results/tables.md`](results/tables.md). Figures 1-6: [`figures/`](figures/).
 Methods: climatology, persistence, IDW, IDW anomaly, residual kriging, boosted trees, an
@@ -63,6 +69,8 @@ scripts/
   run_strata.py                 accuracy by season and wetness class
   run_gapaware.py               gap-aware prediction intervals; plant-available-water irrigation triggers (Cook Farm)
   run_synthetic.py              synthetic known-truth test of scoring bias
+  run_multinetwork.py           census + optimism gap for any ISMN network (one command per network)
+  summarize_multinetwork.py, make_fig7.py   18-network summary, gap prediction, Figure 7
   summarize_mask_experiment.py  RMSE, gap, rank and depth tables
   make_figures.py, make_tables.py  Figures 1-6 and Tables 1-3
 pilot/               the original pilot scripts, kept for the record (superseded by src/ and scripts/)
