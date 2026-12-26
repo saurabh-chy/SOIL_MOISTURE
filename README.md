@@ -184,7 +184,7 @@ manuscript's Supplement S11 and in `ismn_reference.bibtex` in the ISMN download.
 
 ## Citation
 
-Manuscript in preparation: *Sensors do not fail at random: realistic outage testing changes the
+Manuscript in preparation (Saurabh Choudhary and Sachin Malhotra, KIET Ghaziabad): *Sensors do not fail at random: realistic outage testing changes the
 accuracy, uncertainty and decision value of soil-water reconstruction across 18 sensor networks.*
 Citation details will be added on publication.
 
