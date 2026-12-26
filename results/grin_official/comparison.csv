@@ -1,0 +1,5 @@
+network,method,pairs,rmse_random_point,rmse_random_block,rmse_replay,gap_vs_point,ci_lo,ci_hi,worse_pairs
+Cook Farm,GRIN (official),16,0.007,0.0425,0.0504,6.4678,5.28,7.7102,1.0
+Cook Farm,GRIN-style,16,0.0077,0.044,0.052,6.1234,5.0288,7.2651,1.0
+OZNET,GRIN (official),16,0.0079,0.037,0.0442,4.5727,4.166,4.974,1.0
+OZNET,GRIN-style,16,0.0089,0.0391,0.0452,4.1229,3.7547,4.4956,1.0
