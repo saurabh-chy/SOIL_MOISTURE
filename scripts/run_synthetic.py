@@ -5,7 +5,7 @@ truth = real station climatology + a network-wide anomaly + a spatially correlat
 AR(1) process whose standard deviation and lag-1 autocorrelation match the real Cook Farm anomalies per depth.
 Failures are simulated with the two-level Markov model fitted to the real record, with outage start
 probabilities multiplied by exp(beta * z_t), where z_t is the standardised network wetness anomaly, so that
-failures are missing not at random. Five synthetic fields per scenario. Scenarios: beta = 0 (unrelated to wetness), log(1.16) (the effect
+failures are missing not at random. Twenty synthetic fields per scenario (argument 1; the first five are the original run). Scenarios: beta = 0 (unrelated to wetness), log(1.16) (the effect
 estimated at Cook Farm) and log(3) (strong).
 
 For each target/donor pair, every method is scored three ways:
@@ -141,11 +141,17 @@ def run(beta, seed):
     return rows, fail.mean()
 
 
+N_FIELDS = int(sys.argv[1]) if len(sys.argv) > 1 else 20   # independent synthetic fields per scenario
+parts = Path("results/synthetic_parts"); parts.mkdir(parents=True, exist_ok=True)
 t0 = time.time()
 allrows = []
 for beta in [0.0, np.log(1.16), np.log(3.0)]:
-    for seed in range(11, 16):                       # five independent synthetic fields per scenario
+    for seed in range(11, 11 + N_FIELDS):            # seeds 11-15 are the original five fields
+        f = parts / f"beta{beta:.4f}_seed{seed}.csv"
+        if f.exists():                               # resume: fields already done are reused
+            allrows += pd.read_csv(f).to_dict("records"); continue
         r, miss = run(beta, seed=seed)
+        pd.DataFrame(r).to_csv(f, index=False)
         allrows += r
         print(f"beta={beta:.2f} seed={seed}: missing share {miss:.2f}, {time.time() - t0:.0f}s", flush=True)
 R = pd.DataFrame(allrows)

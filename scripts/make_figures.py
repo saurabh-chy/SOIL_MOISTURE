@@ -96,8 +96,11 @@ def fig2():
         y = np.arange(len(tab))
         for i, (m, r) in enumerate(tab.iterrows()):
             ax.plot([r.min(), r.max()], [i, i], color="#d0d0d0", lw=1.2, zorder=1)
-        for msk in ["random_point", "random_block", "replay"]:
-            ax.scatter(tab[msk], y, s=34, color=MASK_COL[msk], edgecolor="white", lw=0.6, zorder=3, label=MASK_LAB[msk])
+        for msk, mk in [("random_point", "o"), ("random_block", "s"), ("replay", "D")]:
+            filled = msk != "random_point"
+            ax.scatter(tab[msk], y, s=36, marker=mk, color=MASK_COL[msk] if filled else "white",
+                       edgecolor=MASK_COL[msk] if filled else "#1f4fa8", lw=1.0 if not filled else 0.6, zorder=3,
+                       label=MASK_LAB[msk])
         ax.set_yticks(y, tab.index)
         ax.set_xlabel("RMSE (m$^3$ m$^{-3}$)")
         ax.set_title(name, loc="left")
@@ -180,16 +183,17 @@ def fig5():
                 ax.plot([d.min(), d.max()], [yy, yy], color=col, lw=2)
                 ax.scatter([d.mean()], [yy], color=col, s=40, zorder=3, edgecolor="white")
                 ax.text(d.max() + 1.2, yy, f"{d.mean():.0f}%", va="center", fontsize=8, fontweight="bold" if col == ACC else None)
-                labs.append(f"{name}: tuned on {sl} \u2192 tested on {tl}")
+                labs.append(f"{name.replace('Cook Agronomy Farm', 'Cook Farm')}: {sl} \u2192 {tl}")
                 ys.append(yy)
                 yy += 1
         yy += 0.6
     ax.axvline(95, color="#555", ls="--", lw=1)
     ax.text(94, ys[-1] + 0.9, "95% target", ha="right", va="center", fontsize=8, color="#555")
-    ax.set_yticks(ys, labs, fontsize=7.5)
+    ax.set_yticks(ys, labs, fontsize=8.5)
     ax.invert_yaxis()
     ax.set_xlim(0, 105)
-    ax.set_xlabel("Share of true values inside the nominal 95% interval (%); dot = mean, line = range over year pairs")
+    ax.set_xlabel("Coverage of nominal 95% intervals (%)  [labels: calibration gaps \u2192 test gaps; dot = mean, line = range]",
+                  fontsize=8.5)
     ax.set_ylim(ys[-1] + 1.4, -0.7)
     fig.suptitle("Intervals tuned on random gaps are far too narrow for real outages", x=0.02, ha="left", fontweight="bold")
     save(fig, "fig5_coverage")
@@ -197,7 +201,7 @@ def fig5():
 
 # ---------------- Figure 6: node influence ----------------
 def fig6():
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.4))
+    fig, axes = plt.subplots(1, 2, figsize=(8.4, 3.4))
     for ax, (key, name, folder), loader in zip(axes, NETS, [lambda: load_caf("data/raw/caf"), lambda: load_ismn_network("data/raw/oznet")]):
         f = folder / f"{key}_node_influence.csv"
         if not f.exists():
@@ -210,8 +214,12 @@ def fig6():
         km = (xy - xy.min()) / 1000.0
         inf = g.influence.clip(lower=0) * 100
         top = inf.rank(ascending=False) <= max(1, round(0.2 * len(inf)))
-        ax.scatter(km.x, km.y, s=12 + 60 * inf / max(inf.max(), 1e-9), color=np.where(top, ACC, GREY), alpha=0.85,
-                   edgecolor="white", lw=0.5)
+        size = lambda v: 12 + 60 * v / max(inf.max(), 1e-9)
+        ax.scatter(km.x, km.y, s=size(inf), color=np.where(top, ACC, GREY), alpha=0.85, edgecolor="white", lw=0.5)
+        ref = [round(inf.max() / 4, 1), round(inf.max() / 2, 1), round(inf.max(), 1)]
+        hs = [ax.scatter([], [], s=size(v), color=GREY, alpha=0.85, edgecolor="white") for v in ref]
+        ax.legend(hs, [f"+{v:.1f}%" for v in ref], title="Extra error", fontsize=7, title_fontsize=7,
+                  loc="center left", bbox_to_anchor=(1.0, 0.5), frameon=False, borderpad=0.5, labelspacing=0.9)
         ax.set_aspect("equal")
         ax.set_xlabel("km east")
         ax.set_ylabel("km north")

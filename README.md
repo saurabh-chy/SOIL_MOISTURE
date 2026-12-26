@@ -17,7 +17,7 @@ Networks:
 ## Results
 
 Cook Farm 2011-2015 and OZNET 2006-2010 in depth (16 target/donor year pairs each), plus 16 further ISMN networks
-on five continents (1,289 stations; `results/multi/`, Figure 7).
+on four continents (1,289 stations; `results/multi/`, Figure 7).
 
 ![Figure 2](figures/fig2_rmse_by_mask.png)
 
@@ -38,7 +38,7 @@ on five continents (1,289 stations; `results/multi/`, Figure 7).
 Across all 18 networks the optimism gap was positive for boosted trees and persistence in 18/18 networks
 (median +241% and +274%), for kriging in 13/13 and for IDW anomaly and climatology in 17/18 (median +17-19%).
 
-Full tables: [`results/tables.md`](results/tables.md); 18-network table: [`results/multi/summary_networks.csv`](results/multi/summary_networks.csv). Figures 1-7: [`figures/`](figures/).
+Full tables: [`results/tables.md`](results/tables.md); 18-network table: [`results/multi/summary_networks.csv`](results/multi/summary_networks.csv). Figures 1-8: [`figures/`](figures/) (Figure 1 = `fig1_mask_types`, the mask schematic; the manuscript's Figures 2-8 are files `fig1`-`fig7`).
 Methods: climatology, persistence, IDW, IDW anomaly, residual kriging, boosted trees, an
 ST-GapFill-style LSTM and a GRIN-style graph recurrent network (TensorFlow re-implementation
 of the GRIN design). As a check, the authors' original GRIN code was run under the same masks on a GPU:
@@ -75,6 +75,10 @@ scripts/
   summarize_multinetwork.py, make_fig7.py   18-network summary, gap prediction, Figure 7
   run_grin_official.py          authors' original GRIN under the same masks (GPU; resumable)
   compare_grin_official.py      official GRIN vs the GRIN-style re-implementation
+  year_sensitivity.py           gaps and rankings leaving out target/donor/calendar years
+  run_review_masks.py           spatially shuffled replay; alternative installation definition
+  summarize_review.py           summaries of the two analyses above (results/review/)
+  make_fig_masks.py             Figure 1: the four mask types on real data
   summarize_mask_experiment.py  RMSE, gap, rank and depth tables
   make_figures.py, make_tables.py  Figures 1-6 and Tables 1-3
 pilot/               the original pilot scripts, kept for the record (superseded by src/ and scripts/)
@@ -134,7 +138,15 @@ python scripts/run_strata.py --network caf && python scripts/run_strata.py --net
 OMP_NUM_THREADS=1 python scripts/run_gapaware.py --network caf   # and --network oznet
 python scripts/run_synthetic.py
 python -m pytest -q tests
-python scripts/make_figures.py && python scripts/make_tables.py
+python scripts/make_figures.py && python scripts/make_tables.py && python scripts/make_fig_masks.py
+
+# robustness checks added after internal review
+python scripts/year_sensitivity.py
+OMP_NUM_THREADS=1 python scripts/run_review_masks.py --network caf --shuffle   # and --network oznet
+OMP_NUM_THREADS=1 python scripts/run_review_masks.py --network caf --inst lastvalid
+python scripts/summarize_review.py
+python scripts/run_gapaware.py --network caf --paw_only --mads 0.4 0.5 0.55 0.6
+python scripts/run_synthetic.py 20      # 20 synthetic fields per scenario (resumable)
 
 # 16 further ISMN networks (download as in data/README.md, unzip into data/raw/ismn/)
 for n in SCAN SNOTEL USCRN SOILSCAPE TxSON iRON PBO_H2O REMEDHUS SMOSMANIA HOBE FMI RSMN TERENO CTP_SMTMN MAQU SASMAS; do

@@ -42,6 +42,8 @@ LEVELS = (80, 95)
 ap = argparse.ArgumentParser()
 ap.add_argument("--network", choices=list(NET), default="caf")
 ap.add_argument("--raw", default=None)
+ap.add_argument("--paw_only", action="store_true", help="skip intervals; irrigation-trigger sensitivity only")
+ap.add_argument("--mads", type=float, nargs="*", default=[0.5], help="depletion fractions for the trigger")
 a = ap.parse_args()
 cfg = NET[a.network]
 if a.network == "caf":
@@ -127,10 +129,13 @@ for tg in cfg["targets"]:
         rng = np.random.default_rng(100 * tg + dn + 7)
         Xt, yt_ = _design(cube, P, "random", C, W, rng, pat_years)
         model = _fit(Xt, yt_)
-        if tg not in cal_random:                     # random-gap calibration does not depend on the donor
-            cal_random[tg] = calib(P, "random", C, np.random.default_rng(tg), pat_years)
-        cal = {"random": cal_random[tg], "block": calib(P, "block", C, rng, pat_years)}
-        Q = {(s, lev): quantiles(*cal[s], lev) for s in cal for lev in LEVELS}
+        if a.paw_only:
+            Q = {}
+        else:
+            if tg not in cal_random:                     # random-gap calibration does not depend on the donor
+                cal_random[tg] = calib(P, "random", C, np.random.default_rng(tg), pat_years)
+            cal = {"random": cal_random[tg], "block": calib(P, "block", C, rng, pat_years)}
+            Q = {(s, lev): quantiles(*cal[s], lev) for s in cal for lev in LEVELS}
         td, dd = cube.year_days(tg), cube.year_days(dn)
         n = min(len(td), len(dd))
         td, dd = td[:n], dd[:n]
@@ -164,20 +169,32 @@ for tg in cfg["targets"]:
                 preds = {"boosted trees": p, "IDW anomaly": F["idwa"][l, j, t], "climatology": F["clim"][l, j, t]}
                 Vt = cube.V[:, :, td]
                 Dt = (np.clip(FC[:, :, None] - Vt, 0, None) * lw[None, :, None]).sum(1)
-                trig_t = Dt > 0.5 * TAW[:, None]
                 for meth, pv in preds.items():
-                    Vh = Vt.copy()
-                    Vh[l, j, t] = pv
-                    Dh = (np.clip(FC[:, :, None] - Vh, 0, None) * lw[None, :, None]).sum(1)
-                    trig_h = Dh > 0.5 * TAW[:, None]
+                  Vh = Vt.copy()
+                  Vh[l, j, t] = pv
+                  Dh = (np.clip(FC[:, :, None] - Vh, 0, None) * lw[None, :, None]).sum(1)
+                  for mad in a.mads:
+                    trig_t = Dt > mad * TAW[:, None]
+                    trig_h = Dh > mad * TAW[:, None]
                     e = (Dh - Dt)[ls, ts]
                     tt, th = trig_t[ls, ts], trig_h[ls, ts]
-                    prow.append(dict(target=tg, donor=dn, test_mask=tm, method=meth, n=len(e),
+                    prow.append(dict(target=tg, donor=dn, test_mask=tm, method=meth, mad=mad, n=len(e),
                                      dep_sse=float((e ** 2).sum()), dep_bias=float(e.sum()),
                                      wrong=int((tt != th).sum()), trig_days=int(tt.sum()),
                                      missed=int((tt & ~th).sum()), false=int((~tt & th).sum())))
         print(f"{tg}/{dn} done {time.time() - t0:.0f}s", flush=True)
 
+if a.paw_only:
+    D = pd.DataFrame(prow)
+    D.to_csv(out / f"{a.network}_paw_sensitivity_rows.csv", index=False)
+    s = D.groupby(["mad", "method", "test_mask"])[["n", "wrong", "trig_days", "missed", "false"]].sum()
+    s["wrong_pct"] = 100 * s.wrong / s.n
+    s["trigger_days_pct"] = 100 * s.trig_days / s.n
+    s["missed_pct_of_triggers"] = 100 * s.missed / s.trig_days
+    s = s[["wrong_pct", "trigger_days_pct", "missed_pct_of_triggers"]].round(2)
+    s.to_csv(out / f"{a.network}_paw_sensitivity.csv")
+    print(s.to_string())
+    sys.exit(0)
 R = pd.DataFrame(rows)
 R.to_csv(out / f"{a.network}_gapaware_rows.csv.gz", index=False)
 tot = R[R.cls == -1].groupby(["level", "calib", "variant", "test_mask"])[["covered", "n", "hw_sum"]].sum()
@@ -194,7 +211,7 @@ rng_ = pp.groupby(["calib", "variant", "test_mask"]).cvg.agg(["min", "max"]).rou
 rng_.to_csv(out / f"{a.network}_gapaware_range.csv")
 print(tot, "\n", rng_, "\n", pr)
 if prow:
-    D = pd.DataFrame(prow)
+    D = pd.DataFrame(prow).drop(columns="mad")
     D.to_csv(out / f"{a.network}_paw_rows.csv", index=False)
     s = D.groupby(["method", "test_mask"])[["dep_sse", "dep_bias", "n", "wrong", "trig_days", "missed", "false"]].sum()
     s["depletion_rmse_mm"] = np.sqrt(s.dep_sse / s.n)

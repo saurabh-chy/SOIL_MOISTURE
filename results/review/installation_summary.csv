@@ -1,0 +1,13 @@
+definition,method,rmse_point,rmse_replay,gap,tau_fast_methods
+first valid reading onward (main),IDW,0.0765,0.0896,0.1713,0.4333
+first valid reading onward (main),IDW anomaly,0.0503,0.0567,0.1274,0.4333
+first valid reading onward (main),boosted trees,0.0102,0.0542,4.3856,0.4333
+first valid reading onward (main),climatology,0.0567,0.0618,0.0895,0.4333
+first valid reading onward (main),kriging,0.0498,0.0564,0.1314,0.4333
+first valid reading onward (main),persistence,0.0103,0.07,5.9631,0.4333
+first to last valid reading,IDW,0.0764,0.0926,0.2126,0.5167
+first to last valid reading,IDW anomaly,0.0502,0.0555,0.1076,0.5167
+first to last valid reading,boosted trees,0.01,0.0505,4.1989,0.5167
+first to last valid reading,climatology,0.0567,0.0609,0.0743,0.5167
+first to last valid reading,kriging,0.0497,0.0551,0.1075,0.5167
+first to last valid reading,persistence,0.01,0.0613,5.3329,0.5167

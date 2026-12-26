@@ -1,0 +1,25 @@
+mad,method,test_mask,wrong_pct,trigger_days_pct,missed_pct_of_triggers
+0.4,IDW anomaly,random point,5.24,58.07,5.03
+0.4,IDW anomaly,replay,9.19,54.15,10.08
+0.4,boosted trees,random point,0.54,58.07,0.49
+0.4,boosted trees,replay,7.11,54.15,7.24
+0.4,climatology,random point,5.92,58.07,7.37
+0.4,climatology,replay,10.1,54.15,15.06
+0.5,IDW anomaly,random point,5.41,48.13,6.54
+0.5,IDW anomaly,replay,8.58,44.48,12.93
+0.5,boosted trees,random point,0.52,48.13,0.65
+0.5,boosted trees,replay,6.33,44.48,9.76
+0.5,climatology,random point,6.88,48.13,11.02
+0.5,climatology,replay,10.21,44.48,18.94
+0.55,IDW anomaly,random point,5.24,43.3,7.11
+0.55,IDW anomaly,replay,8.02,39.92,13.93
+0.55,boosted trees,random point,0.57,43.3,0.86
+0.55,boosted trees,replay,6.18,39.92,11.06
+0.55,climatology,random point,7.08,43.3,12.93
+0.55,climatology,replay,9.9,39.92,20.78
+0.6,IDW anomaly,random point,5.36,38.37,8.47
+0.6,IDW anomaly,replay,8.37,35.78,16.81
+0.6,boosted trees,random point,0.5,38.37,0.75
+0.6,boosted trees,replay,6.63,35.78,14.08
+0.6,climatology,random point,7.39,38.37,15.99
+0.6,climatology,replay,10.57,35.78,24.61
