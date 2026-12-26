@@ -38,10 +38,12 @@ on five continents (1,289 stations; `results/multi/`, Figure 7).
 Across all 18 networks the optimism gap was positive for boosted trees and persistence in 18/18 networks
 (median +241% and +274%), for kriging in 13/13 and for IDW anomaly and climatology in 17/18 (median +17-19%).
 
-Full tables: [`results/tables.md`](results/tables.md). Figures 1-6: [`figures/`](figures/).
+Full tables: [`results/tables.md`](results/tables.md); 18-network table: [`results/multi/summary_networks.csv`](results/multi/summary_networks.csv). Figures 1-7: [`figures/`](figures/).
 Methods: climatology, persistence, IDW, IDW anomaly, residual kriging, boosted trees, an
 ST-GapFill-style LSTM and a GRIN-style graph recurrent network (TensorFlow re-implementation
-of the GRIN design, not the authors' code).
+of the GRIN design). As a check, the authors' original GRIN code was run under the same masks on a GPU:
+it was 2-11% more accurate and showed the same optimism gap (+647% at Cook Farm, +457% at OZNET;
+`results/grin_official/comparison.csv`).
 
 ## Repository layout
 
@@ -71,14 +73,18 @@ scripts/
   run_synthetic.py              synthetic known-truth test of scoring bias
   run_multinetwork.py           census + optimism gap for any ISMN network (one command per network)
   summarize_multinetwork.py, make_fig7.py   18-network summary, gap prediction, Figure 7
+  run_grin_official.py          authors' original GRIN under the same masks (GPU; resumable)
+  compare_grin_official.py      official GRIN vs the GRIN-style re-implementation
   summarize_mask_experiment.py  RMSE, gap, rank and depth tables
   make_figures.py, make_tables.py  Figures 1-6 and Tables 1-3
 pilot/               the original pilot scripts, kept for the record (superseded by src/ and scripts/)
-results/             result tables (CSV); results/oznet/ for OZNET
+results/             result tables and per-year-pair rows (CSV); results/oznet/ for OZNET,
+                     results/multi/ for the 16 further networks, results/grin_official/ for the GRIN check
 figures/             publication figures (PNG 300 dpi + PDF)
 manuscript/          current manuscript draft (Word export)
 data/                data download instructions (raw data are not stored here)
-notebooks/           download_data.ipynb (data); official_grin_colab.ipynb (authors' GRIN on a Colab GPU)
+notebooks/           download_data.ipynb (data); official_grin_local.ipynb (authors' GRIN on your own GPU);
+                     official_grin_colab.ipynb (same on a Colab GPU)
 tests/               pytest checks of the mask generators
 ```
 
@@ -129,6 +135,17 @@ OMP_NUM_THREADS=1 python scripts/run_gapaware.py --network caf   # and --network
 python scripts/run_synthetic.py
 python -m pytest -q tests
 python scripts/make_figures.py && python scripts/make_tables.py
+
+# 16 further ISMN networks (download as in data/README.md, unzip into data/raw/ismn/)
+for n in SCAN SNOTEL USCRN SOILSCAPE TxSON iRON PBO_H2O REMEDHUS SMOSMANIA HOBE FMI RSMN TERENO CTP_SMTMN MAQU SASMAS; do
+  OMP_NUM_THREADS=1 python scripts/run_multinetwork.py $n
+done
+python scripts/summarize_multinetwork.py && python scripts/make_fig7.py
+
+# official GRIN check (NVIDIA GPU; about 35 min per target year at 50 epochs; resumes if stopped)
+python scripts/run_grin_official.py --caf data/raw/caf --oznet data/raw/oznet --out results_grin
+# copy results_grin/rows_* to results/grin_official/caf and results_grin/oznet/rows_* to results/grin_official/oznet, then
+python scripts/compare_grin_official.py
 ```
 
 Run a subset of methods with `--methods climatology persistence IDW "IDW anomaly" kriging "boosted trees" LSTM`.
@@ -149,14 +166,15 @@ Cook Agronomy Farm sensor network: Gasch, C.K., Brown, D.J. et al., USDA Ag Data
 doi:[10.15482/USDA.ADC/1349683](https://doi.org/10.15482/USDA.ADC/1349683). Please cite the
 data set and Gasch et al. (2015, *Spatial Statistics*) when using it.
 
-OZNET: International Soil Moisture Network (Dorigo et al., 2021), network OZNET
-(Young et al., 2008; Smith et al., 2012). See `ismn_reference.bibtex` in the ISMN download.
+OZNET and the 16 further networks: International Soil Moisture Network (Dorigo et al., 2021);
+OZNET: Young et al. (2008), Smith et al. (2012). Network references for all networks are listed in the
+manuscript's Supplement S11 and in `ismn_reference.bibtex` in the ISMN download.
 
 ## Citation
 
 Manuscript in preparation: *Sensors do not fail at random: realistic outage testing changes the
-accuracy, uncertainty and decision value of soil-water reconstruction in agricultural sensor
-networks.* Citation details will be added on publication.
+accuracy, uncertainty and decision value of soil-water reconstruction across 18 sensor networks.*
+Citation details will be added on publication.
 
 ## Licence
 

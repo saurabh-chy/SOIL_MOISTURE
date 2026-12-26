@@ -29,7 +29,7 @@ from failmask.ismn_net import load_ismn_network  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("network")
-ap.add_argument("--root", default="/home/claude/data/ismn_multi")
+ap.add_argument("--root", default="data/raw/ismn", help="unzipped ISMN download (folder with one sub-folder per network)")
 ap.add_argument("--out", default="results/multi")
 ap.add_argument("--min_stations", type=int, default=5)
 a = ap.parse_args()

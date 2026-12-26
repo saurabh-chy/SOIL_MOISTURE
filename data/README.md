@@ -30,3 +30,14 @@ Record the download date and settings here when you download:
 - OZNET requested 23 Dec 2026 (file Data_separate_files_header_20010901_20210901_14345_QIbr_20261223.zip),
   settings as above. Soil moisture and soil temperature were returned; no precipitation or air temperature.
 - Unzip into `data/raw/oznet/` so that `data/raw/oznet/OZNET/<station>/*.stm` exists.
+
+## Further ISMN networks (multi-network study)
+
+1. At https://ismn.earth/en/ Data Access, tick SCAN, SNOTEL, USCRN, SOILSCAPE, TxSON, iRON, PBO_H2O, REMEDHUS,
+   SMOSMANIA, HOBE, FMI, RSMN, TERENO, CTP_SMTMN, MAQU, SASMAS (and AMMA-CATCH, which the analysis excludes);
+   time range 2000/01/01 to the present; variable soil moisture, all depths.
+2. Download "Variables stored in separate files (Header+values)", gap filling OFF, quality flags not restricted.
+   The full download is about 1.7 GB; SCAN and SNOTEL can be downloaded separately.
+3. Unzip so that `data/raw/ismn/<NETWORK>/<station>/*.stm` exists (for example `data/raw/ismn/SCAN/...`).
+
+Requested 25 Dec 2026 (file Data_separate_files_header_20000101_20261225_14345_HfUX_20261225.zip).
