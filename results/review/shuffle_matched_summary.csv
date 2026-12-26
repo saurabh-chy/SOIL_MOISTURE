@@ -1,0 +1,13 @@
+network,method,rmse_block,rmse_shuffled_matched,rmse_replay,shuffled_vs_block,replay_vs_shuffled,replay_worse
+Cook Farm,IDW,0.0756,0.0764,0.0896,0.0127,0.1777,0.875
+Cook Farm,IDW anomaly,0.05,0.0497,0.0567,-0.0033,0.1418,0.875
+Cook Farm,boosted trees,0.0507,0.0496,0.0542,-0.0171,0.0957,0.5625
+Cook Farm,climatology,0.0552,0.0549,0.0618,-0.0054,0.1251,0.8125
+Cook Farm,kriging,0.0497,0.0489,0.0564,-0.0161,0.1522,0.9375
+Cook Farm,persistence,0.0759,0.0649,0.07,-0.1616,0.0658,0.625
+OZNET,IDW,0.0697,0.0729,0.072,0.0466,-0.0108,0.4375
+OZNET,IDW anomaly,0.0438,0.0437,0.0507,-0.0003,0.1583,0.9375
+OZNET,boosted trees,0.0432,0.0423,0.0491,-0.0134,0.1569,0.75
+OZNET,climatology,0.0576,0.0554,0.0636,-0.0392,0.1512,0.9375
+OZNET,kriging,0.0427,0.042,0.0498,-0.0151,0.1844,0.9375
+OZNET,persistence,0.057,0.0539,0.0585,-0.0467,0.0845,0.6875

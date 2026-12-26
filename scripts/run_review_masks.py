@@ -27,6 +27,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--network", choices=list(NET), default="caf")
 ap.add_argument("--shuffle", action="store_true")
 ap.add_argument("--inst", choices=["first", "lastvalid"], default="first")
+ap.add_argument("--matched", action="store_true", help="with --shuffle: thin each shuffled mask to exactly the replay count k")
 a = ap.parse_args()
 raw, pool = NET[a.network]
 if a.network == "caf":
@@ -50,11 +51,34 @@ def shuffled(cube, target, donor, td, truth, k):
         perm = rng.permutation(dm.shape[0])
         while (perm == np.arange(len(perm))).any():          # every station gets another station's pattern
             perm = rng.permutation(dm.shape[0])
-        out[f"shuffled_replay_{s}"] = MK.replay(truth, dm[perm])
+        m = MK.replay(truth, dm[perm])
+        if a.matched and m.sum() > k:              # thin to the replay count by dropping whole runs at random
+            m = thin_runs(m, k, rng)
+        out[f"shuffled_replay_{s}"] = m
     return out
 
 
-tag = ("shuffle" if a.shuffle else "") + ("inst-lastvalid" if a.inst == "lastvalid" else "")
+def thin_runs(m, k, rng):
+    """Drop randomly chosen outage runs (station, depth, consecutive days) until at most k cells remain,
+    then trim the last run, so the thinned mask keeps the shuffled outages' structure."""
+    m = m.copy()
+    runs = []
+    for l, j in zip(*np.nonzero(m.any(-1))):
+        x = np.concatenate([[0], m[l, j].astype(int), [0]])
+        st, en = np.flatnonzero(np.diff(x) == 1), np.flatnonzero(np.diff(x) == -1)
+        runs += [(l, j, a_, b_) for a_, b_ in zip(st, en)]
+    excess = int(m.sum()) - k
+    for i in rng.permutation(len(runs)):
+        if excess <= 0:
+            break
+        l, j, a_, b_ = runs[i]
+        drop = min(b_ - a_, excess)
+        m[l, j, b_ - drop:b_] = False
+        excess -= drop
+    return m
+
+
+tag = ("shuffle" if a.shuffle else "") + ("-matched" if a.matched else "") + ("inst-lastvalid" if a.inst == "lastvalid" else "")
 outdir = Path("results/review"); outdir.mkdir(parents=True, exist_ok=True)
 for tg in pool[1:]:
     f = outdir / f"{a.network}_{tag}_rows_{tg}.csv"

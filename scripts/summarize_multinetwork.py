@@ -84,14 +84,17 @@ for m in ["IDW anomaly", "climatology", "boosted trees", "persistence"]:
             continue
         r = stats.spearmanr(x[ok], y[ok])
         # leave-one-network-out prediction of the gap from a one-predictor linear fit
-        err = []
+        err, base = [], []
         idx = np.flatnonzero(ok)
         for i in idx:
             tr = [k for k in idx if k != i]
             b = np.polyfit(x.iloc[tr], y.iloc[tr], 1)
             err.append(np.expm1(np.polyval(b, x.iloc[i])) - np.expm1(y.iloc[i]))
+            base.append(np.expm1(y.iloc[tr].mean()) - np.expm1(y.iloc[i]))   # baseline: mean of the other networks
+        err, base = np.array(err), np.array(base)
         pred.append(dict(method=m, predictor=name, n=int(ok.sum()), spearman=r.statistic, p=r.pvalue,
-                         lono_mae_gap=float(np.mean(np.abs(err)))))
+                         lono_mae_gap=float(np.mean(np.abs(err))), lono_rmse_gap=float(np.sqrt(np.mean(err ** 2))),
+                         baseline_mae_gap=float(np.mean(np.abs(base))), baseline_rmse_gap=float(np.sqrt(np.mean(base ** 2)))))
 P = pd.DataFrame(pred)
 P.to_csv(OUT / "gap_prediction.csv", index=False)
 print("\n", P.round(3).to_string(index=False))
